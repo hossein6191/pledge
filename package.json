@@ -1,0 +1,14 @@
+{
+  "name": "pledge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pledge: crowdfunding that pays the creator milestone by milestone. Backers' money waits in the contract, validators read the creator's update page on the live web against each promised milestone, a delivered milestone releases its share, and a missed one gives every backer their share back.",
+  "type": "module",
+  "scripts": {
+    "smoke": "node tests/on_chain/smoke.mjs"
+  },
+  "dependencies": {
+    "genlayer-js": "1.1.8",
+    "viem": "2.56.8"
+  }
+}
