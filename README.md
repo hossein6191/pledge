@@ -286,6 +286,7 @@ tests/on_chain/smoke.mjs        a throwaway-account run against Studio
 tools/mutate.py                 the generator that writes MUTATIONS.md and refuses to if anything survives
 docs/CONTRACTS.md               purpose, consensus, state, methods, loops, errors and limits
 docs/DECISIONS.md               why each rule is the way it is, and what is verified and what is not
+web/                            the site: a backers' passbook, with a demo creator so one wallet can try everything
 ```
 
 ## Running it
@@ -335,6 +336,55 @@ contract holds nothing and every account ended where the money table says. It
 prints a PASS or FAIL line for every check, `N passed, M failed`, and the
 contract address.
 
+## The site
+
+`web/` is the site (Next.js 16; on Vercel, set the Root Directory to `web`). It
+looks like a backers' passbook: every pledge, burned fee, release and refund is
+a ruled line with its date, its amount and the balance the contract still
+holds, and the milestones are a strip of tranches that fill green when
+delivered and turn maroon when missed.
+
+| page | what it is for |
+|---|---|
+| `/` | the promise in one minute, how the money moves (the worked example above as a passbook), where to start |
+| `/campaign` | the demo campaign: pledge, press "What the creator posts", watch each reading with its fingerprint and page, mark it missed, take the refund |
+| `/campaign/[id]` | any campaign: the same page, with the creator's desk (claim, credit, cancel) for its creator |
+| `/new` | open a campaign, with suggestions for every field inside the contract's limits |
+| `/mine` | my pledges and refunds, the campaigns I opened, my claim credit |
+| `/ledger` | `stats()` and every campaign, newest first |
+| `/how` | the four questions word for word, why GenLayer, the money table, the limits, and `rules()` read live |
+
+Every wait on the site says what is happening, how long it takes, whether you
+must act, whether you can leave, and where the money is (`web/lib/guide.ts`,
+for every campaign state and for the creator, a backer and anyone else).
+
+**One wallet tries everything.** A demo creator, a throwaway Studio key the
+site's server holds (`DEMO_CREATOR_KEY`), runs the Lantern Bay field guide on
+short windows: pledges for 15 minutes, dues 10, 15 and 20 minutes after that,
+a 10-minute grace and a 0.5 GEN goal, with `updates/` on
+raw.githubusercontent.com, pinned to one commit, as its update prefix. A visitor
+pledges with their own wallet, then presses one of the five fixed posts; the
+demo creator tops up its claim credit if it must and claims that page for the
+next milestone. Nothing a visitor types is ever signed. `POST /api/demo/open`
+opens a fresh demo campaign once none is taking pledges, and `GET
+/api/demo/status` says exactly why the demo creator is away when it is.
+
+```
+cd web
+npm ci
+NEXT_PUBLIC_MOCK=1 node tools/dev.mjs            # the whole site on an in-memory copy of the contract, no wallet
+npm run typecheck && npm run lint && npm run test:site && npm run build
+```
+
+To put the demo creator online once the contract is deployed and the
+repository pushed: set `DEMO_CONTRACT` and `UPDATES_COMMIT` in
+`web/lib/config.ts` (or `NEXT_PUBLIC_CONTRACT` and
+`NEXT_PUBLIC_UPDATES_COMMIT`), run
+`REGISTER=<address> DEMO_CREATOR_KEY=<throwaway key> COMMIT=<sha> node tools/open-demo-creator.mjs`
+from `web/` (`DRY=1` prints the calls and sends nothing), set the same key on
+the host, and check that `GET /api/demo/status` answers `"online": true`.
+`web/.env.example` lists every setting.
+
 ## Network
 
 GenLayer Studio, chain 61999, RPC `https://studio.genlayer.com/api`, explorer
@@ -344,7 +394,45 @@ line.
 
 ## Evidence
 
-The on-chain run is recorded here once it has run.
+Run on 1 November 2026 on GenLayer Studio (chain 61999) by `tests/on_chain/smoke.mjs`, from generated accounts funded from the
+Studio faucet, none of them anybody's wallet: **CREATOR** runs the campaigns, **BACKER_A** and **BACKER_B** pledge, **STRANGER** tries what it may not; the update pages were the files in `updates/` pinned to commit 640f31fc9e53c73bfe956df4d8dbfc5ed9ed416d. **39 passed, 0 failed**; transactions: 30 in 30 steps; sent a second time: none.
+The whole log is `tests/on_chain/smoke-run.log`. Every validator read the in-progress manuscript update as not delivered and the finished one as delivered, releasing the first 40% to the creator in that transaction; the tote-bag update for the print run read not delivered, the milestone was missed after its grace, and both backers pulled their share of the undelivered 60% back pro rata; a second campaign below its goal failed and refunded everyone in full.
+
+- `pledge.py` deployed at [`0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312`](https://explorer-studio.genlayer.com/address/0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312)
+
+- the code deployed at 0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312 is byte for byte contracts/pledge.py: 75945 bytes, sha256 d679c7501baf66375d6342b838d8fae2ff79aeb502914096a3fc8b4c53c5a5c2
+
+| step | by | transactions | votes |
+|---|---|---|---|
+| CREATOR opens C1, the Lantern Bay field guide: three milestones at 40, 40 and 20 percent, a 1 GEN goal, a 10-minute grace | CREATOR | [0x7de6fade…](https://explorer-studio.genlayer.com/tx/0x7de6fadebffacc663c7796fb08d0f17587dc62160a06a4f0932eec0109a0510b), [0x1aff684c…](https://explorer-studio.genlayer.com/tx/0x1aff684cc56821c64653f2386e1ba919af40f2867bb079bb78fe090894e7b1e3) | 3 agree, 0 disagree, 2 idle |
+| CREATOR opens C2, the Lantern Bay wall chart: one milestone, a 2 GEN goal, the same deadline | CREATOR | [0x87c9510c…](https://explorer-studio.genlayer.com/tx/0x87c9510c618d5ee99fd91d4143ef8d733464d8fe63bb865330dddc5cd54a09b1) | 3 agree, 0 disagree, 2 idle |
+| BACKER_A pledges 0.4 GEN to C1; its pledges add up to 0.4 GEN | BACKER_A | [0x341f84cb…](https://explorer-studio.genlayer.com/tx/0x341f84cb6ba305528e8093ba832fccf816830524a2f1c1649a3d2a529b7e7690) | 3 agree, 0 disagree, 2 idle |
+| BACKER_A pledges 0.2 GEN to C1; its pledges add up to 0.6 GEN | BACKER_A | [0xbd177f64…](https://explorer-studio.genlayer.com/tx/0xbd177f644e74a1ea63c98d98d5b21a86c9ab9b4ae000a10db2b8f7eb5e9e1242) | 3 agree, 0 disagree, 2 idle |
+| BACKER_B pledges 0.4 GEN to C1; its pledges add up to 0.4 GEN | BACKER_B | [0x613f9fc4…](https://explorer-studio.genlayer.com/tx/0x613f9fc42d44d724354ea3be828e1ecc0228126e0919c34b9549aac8ad9c4756) | 3 agree, 0 disagree, 2 idle |
+| BACKER_A pledges 0.3 GEN to C2 | BACKER_A | [0x7a1441d0…](https://explorer-studio.genlayer.com/tx/0x7a1441d00afce1f2870632df7f368ae10f4edb47142a9d7a0bfcc78029905a19) | 3 agree, 0 disagree, 2 idle |
+| BACKER_B pledges 0.2 GEN to C2 | BACKER_B | [0x460797be…](https://explorer-studio.genlayer.com/tx/0x460797beae5e783e4795e8b87641e07f1d172289fc28b2df0a1f18fd1a37355b) | 3 agree, 0 disagree, 2 idle |
+| BACKER_B sends 0.005 GEN, under the 0.01 GEN least pledge: refused, and it comes back | BACKER_B | [0xdffdb065…](https://explorer-studio.genlayer.com/tx/0xdffdb0651040da66b82e4cd1482f7b2e5ae5c3e87e5cdd164dc6a5c8dbffef6b) | 4 agree, 0 disagree, 1 idle |
+| CREATOR may not back its own campaign, and the 0.5 GEN comes back in the same transaction | CREATOR | [0xc880758c…](https://explorer-studio.genlayer.com/tx/0xc880758c90c97a93dcc2721e22d53faa9e8a8fdbead2b02d7858e71858b66584) | 3 agree, 0 disagree, 2 idle |
+| STRANGER may not cancel C1 | STRANGER | [0x51bbf1e0…](https://explorer-studio.genlayer.com/tx/0x51bbf1e07eb897993c858964fc7b7e7c59ce33edd23bfda282b517789101251f) | 4 agree, 0 disagree, 1 idle |
+| CREATOR may not claim milestone 1 while C1 still takes pledges | CREATOR | [0x52816e80…](https://explorer-studio.genlayer.com/tx/0x52816e80073fdb5ccc20ed3d7af4fd377af31fd893839068cb191535e6f5d970) | 3 agree, 0 disagree, 2 idle |
+| STRANGER may not claim a milestone of C1: refused before anything is fetched | STRANGER | [0x289d4c06…](https://explorer-studio.genlayer.com/tx/0x289d4c06872acfbcd4a0fc8167bfbc9509214c4f171d5e53751c2a18027859aa) | 3 agree, 0 disagree, 2 idle |
+| CREATOR deposits 0.05 GEN of claim credit | CREATOR | [0xcf2076de…](https://explorer-studio.genlayer.com/tx/0xcf2076de359ec6387c174b2c86562ba6c28e41afcb3a1d634a8e46f5c154e088) | 3 agree, 0 disagree, 2 idle |
+| C1 took pledges until its deadline: STRANGER's late pledge is refused and the 0.5 GEN comes back | STRANGER | [0x39a8aa44…](https://explorer-studio.genlayer.com/tx/0x39a8aa44fe54515a4a53cffa130458ae798d680084e21261746bd2b6e8baa3a4) | 5 agree, 0 disagree, 0 idle |
+| BACKER_A takes its whole 0.3 GEN back from C2 | BACKER_A | [0xe6b53324…](https://explorer-studio.genlayer.com/tx/0xe6b533240c189a6d8068b3f0d6f81a2f3343642d76352d02106d00ccd187dec0) | 4 agree, 0 disagree, 1 idle |
+| BACKER_B takes its whole 0.2 GEN back from C2 | BACKER_B | [0x94441b95…](https://explorer-studio.genlayer.com/tx/0x94441b95f0fd5ca5e4b0c602f2f71139ae189d2cc9b52177cb243fcc7eadf206) | 5 agree, 0 disagree, 0 idle |
+| a second refund from C2 is refused | BACKER_A | [0x29cc8aa2…](https://explorer-studio.genlayer.com/tx/0x29cc8aa2aa15429d1cdfed116de5c118f9bfa53f30cbf0585213bd653f31efb0) | 3 agree, 0 disagree, 2 idle |
+| CREATOR points at the repository's README, outside its update prefix: refused before any fetch, no fee | CREATOR | [0xb6dbdcb0…](https://explorer-studio.genlayer.com/tx/0xb6dbdcb0c67bad2a28dcfe08b314828f40e77dde276841c27ad0ff53d966e19d) | 3 agree, 0 disagree, 2 idle |
+| every validator reads m1-progress.html (70 percent written): not_delivered, nothing released, the 0.01 GEN fee burned into the refund pool | CREATOR | [0x249d81aa…](https://explorer-studio.genlayer.com/tx/0x249d81aada4e257d00afea8eddcc0e6c47c7849bf74a3a8a2927a828aa01c301) | 3 agree, 1 disagree, 1 idle |
+| every validator reads m1-done.html (all 120 species entries written): delivered, 0.4 GEN to CREATOR in that transaction, the fee kept | CREATOR | [0x9e6994ae…](https://explorer-studio.genlayer.com/tx/0x9e6994ae412e250b523ee6b15f752a373eeb8d4363ba32beaa1c23a397c1956c) | 3 agree, 0 disagree, 2 idle |
+| STRANGER may not claim milestone 2 either | STRANGER | [0x82b92084…](https://explorer-studio.genlayer.com/tx/0x82b92084c0312018b018751c435436e0bcaedc9c144266b12140eee4c7c10ae2) | 3 agree, 0 disagree, 2 idle |
+| every validator reads m2-wrong.html (an update about a tote bag) against the print run: not_delivered, the fee burned | CREATOR | [0xcad3685d…](https://explorer-studio.genlayer.com/tx/0xcad3685deb75f9d1465b54a6e0843447c15157b1090914801cf9b2fd642915a9) | 3 agree, 0 disagree, 2 idle |
+| BACKER_A may not take money back while C1 runs | BACKER_A | [0xaf0a3e49…](https://explorer-studio.genlayer.com/tx/0xaf0a3e499fe835ee2b72971b7c8d397e4f068f5716f8fb47275d1e06ffc96853) | 3 agree, 0 disagree, 2 idle |
+| nobody may miss milestone 2 before its due + grace | STRANGER | [0xd3e7c4cb…](https://explorer-studio.genlayer.com/tx/0xd3e7c4cb02bd59d9d7f52bf266908031d05daea67666510e60aa3fe6d97fe501) | 3 agree, 0 disagree, 2 idle |
+| STRANGER calls miss: milestones 2 and 3 of C1 are missed, 60 percent undelivered, 0.62 GEN refundable | STRANGER | [0x755a24a5…](https://explorer-studio.genlayer.com/tx/0x755a24a5e2de1bf701ae5a8632808058fa4d8f29b0860805631584bcd4b59ea1) | 3 agree, 0 disagree, 2 idle |
+| BACKER_A takes 0.372 GEN back: 60 percent of its 0.6 GEN, and its 60 percent of the two burned fees | BACKER_A | [0x9175898d…](https://explorer-studio.genlayer.com/tx/0x9175898d66de859b306b1b45014ac430cd96ae25a2fe4fd7d612f4a64d9265da) | 3 agree, 0 disagree, 2 idle |
+| BACKER_B, the last backer, takes everything left: 0.248 GEN, and nothing is left behind | BACKER_B | [0x6f4f11c6…](https://explorer-studio.genlayer.com/tx/0x6f4f11c6bfaa44b5b1d826d28b7f8a7fe8f469f1c6978c87473482e77baa26c0) | 3 agree, 0 disagree, 2 idle |
+| a second refund from C1 is refused | BACKER_B | [0xc4b3ea68…](https://explorer-studio.genlayer.com/tx/0xc4b3ea6868eeff6a792c80d967d5d4f91fb5dfbf3e7433ef84a2ed15753c6a34) | 4 agree, 0 disagree, 1 idle |
+| CREATOR takes its 0.03 GEN of credit back | CREATOR | [0x7fc6126b…](https://explorer-studio.genlayer.com/tx/0x7fc6126b80f297213f9f099fbeda7c370af3a58bce69a1ad1c7e827004fb590d) | 3 agree, 0 disagree, 2 idle |
 
 ## Licence
 

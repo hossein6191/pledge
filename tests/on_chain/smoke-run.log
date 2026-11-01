@@ -1,0 +1,125 @@
+[keeper] starting 2026-10-31T19:35:12.233Z
+[19:35:19] CREATOR   0x7afa00570A3696e51836a803B9926083Ee8f1733
+           BACKER_A  0x23fF662B125a303E89508d4E39F26216cF52FbD2
+           BACKER_B  0xc2Baa960b5B7242027cFEe452b4b045C2335aFc4
+           STRANGER  0x2E29a7848C7F1EdE741b03E7dD8c1A0eD99FF3CC
+           updates https://raw.githubusercontent.com/hossein6191/pledge/640f31fc9e53c73bfe956df4d8dbfc5ed9ed416d/updates/
+
+[19:35:19] ---- phase A: deploy, two campaigns, the pledges
+      [19:35:55] CREATOR deploy pledge.py  0x7de6fadebffacc663c7796fb08d0f17587dc62160a06a4f0932eec0109a0510b  3 agree, 0 disagree, 2 idle  SUCCESS  0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312
+      Pledge at 0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312
+      [19:36:49] CREATOR open_campaign(Lantern Bay field guide, 56df4d8dbfc5ed9ed416d/updates/, e_bps":2000,"due":1793478355}], 1000000000000000000, 1793476555, 600)  0x1aff684cc56821c64653f2386e1ba919af40f2867bb079bb78fe090894e7b1e3  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  CREATOR opens C1, the Lantern Bay field guide: three milestones at 40, 40 and 20 percent, a 1 GEN goal, a 10-minute grace  - 3 agree, 0 disagree, 2 idle  ({"ok": true, "campaign": "C1", "creator": "0x7afa00570a3696e51836a803b9926083ee8f1733", "title": "Lantern Bay field gui
+      [19:37:29] CREATOR open_campaign(Lantern Bay wall chart, 56df4d8dbfc5ed9ed416d/updates/, _bps":10000,"due":1793478355}], 2000000000000000000, 1793476555, 600)  0x87c9510c618d5ee99fd91d4143ef8d733464d8fe63bb865330dddc5cd54a09b1  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  CREATOR opens C2, the Lantern Bay wall chart: one milestone, a 2 GEN goal, the same deadline  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C2", "creator": "0x7afa00570a3696e51836a803b9926083ee8f1733", "title": "La
+      [19:38:10] BACKER_A pledge(C1) +0.4 GEN  0x341f84cb6ba305528e8093ba832fccf816830524a2f1c1649a3d2a529b7e7690  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  BACKER_A pledges 0.4 GEN to C1; its pledges add up to 0.4 GEN  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C1", "backer": "0x23ff662b125a303e89508d4e39f26216cf52fbd2", "pledged": "400000000000000000", 
+      [19:38:51] BACKER_A pledge(C1) +0.2 GEN  0xbd177f644e74a1ea63c98d98d5b21a86c9ab9b4ae000a10db2b8f7eb5e9e1242  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  BACKER_A pledges 0.2 GEN to C1; its pledges add up to 0.6 GEN  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C1", "backer": "0x23ff662b125a303e89508d4e39f26216cf52fbd2", "pledged": "200000000000000000", 
+      [19:39:32] BACKER_B pledge(C1) +0.4 GEN  0x613f9fc42d44d724354ea3be828e1ecc0228126e0919c34b9549aac8ad9c4756  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  BACKER_B pledges 0.4 GEN to C1; its pledges add up to 0.4 GEN  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C1", "backer": "0xc2baa960b5b7242027cfee452b4b045c2335afc4", "pledged": "400000000000000000", 
+      [19:41:11] BACKER_A pledge(C2) +0.3 GEN  0x7a1441d00afce1f2870632df7f368ae10f4edb47142a9d7a0bfcc78029905a19  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  BACKER_A pledges 0.3 GEN to C2  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C2", "backer": "0x23ff662b125a303e89508d4e39f26216cf52fbd2", "pledged": "3
+      [19:41:50] BACKER_B pledge(C2) +0.2 GEN  0x460797beae5e783e4795e8b87641e07f1d172289fc28b2df0a1f18fd1a37355b  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  BACKER_B pledges 0.2 GEN to C2  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C2", "backer": "0xc2baa960b5b7242027cfee452b4b045c2335afc4", "pledged": "2
+      [19:42:30] BACKER_B pledge(C1) +0.005 GEN  0xdffdb0651040da66b82e4cd1482f7b2e5ae5c3e87e5cdd164dc6a5c8dbffef6b  4 agree, 0 disagree, 1 idle  SUCCESS
+PASS  BACKER_B sends 0.005 GEN, under the 0.01 GEN least pledge: refused, and it comes back  - 4 agree, 0 disagree, 1 idle  a pledge is 10000000000000000 (0.01 GEN) to 100000000000000000000 (100 GEN) atto; this one sent 5000000000000000
+      [19:44:00] CREATOR pledge(C1) +0.5 GEN  0xc880758c90c97a93dcc2721e22d53faa9e8a8fdbead2b02d7858e71858b66584  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  CREATOR may not back its own campaign, and the 0.5 GEN comes back in the same transaction  - 3 agree, 0 disagree, 2 idle  the creator of C1 may not back its own campaign
+      [19:44:39] STRANGER cancel(C1)  0x51bbf1e07eb897993c858964fc7b7e7c59ce33edd23bfda282b517789101251f  4 agree, 0 disagree, 1 idle  ERROR
+PASS  STRANGER may not cancel C1  - 4 agree, 0 disagree, 1 idle  [EXPECTED] only the creator of C1 may cancel it
+      [19:45:19] CREATOR claim(C1, 1, ed9ed416d/updates/m1-done.html)  0x52816e80073fdb5ccc20ed3d7af4fd377af31fd893839068cb191535e6f5d970  3 agree, 0 disagree, 2 idle  ERROR
+PASS  CREATOR may not claim milestone 1 while C1 still takes pledges  - 3 agree, 0 disagree, 2 idle  [EXPECTED] C1 takes pledges until 1793476555; its milestones are claimed once it is funded
+      [19:45:58] STRANGER claim(C1, 1, ed9ed416d/updates/m1-done.html)  0x289d4c06872acfbcd4a0fc8167bfbc9509214c4f171d5e53751c2a18027859aa  3 agree, 0 disagree, 2 idle  ERROR
+PASS  STRANGER may not claim a milestone of C1: refused before anything is fetched  - 3 agree, 0 disagree, 2 idle  [EXPECTED] only the creator of C1 may claim its milestones
+      [19:46:39] CREATOR deposit() +0.05 GEN  0xcf2076de359ec6387c174b2c86562ba6c28e41afcb3a1d634a8e46f5c154e088  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  CREATOR deposits 0.05 GEN of claim credit  - 3 agree, 0 disagree, 2 idle  {"ok": true, "address": "0x7afa00570a3696e51836a803b9926083ee8f1733", "added": "50000000000000000", 
+
+[19:46:40] ---- phase B: pledges close; C2 failed
+      [19:57:58] STRANGER pledge(C1) +0.5 GEN  0x39a8aa44fe54515a4a53cffa130458ae798d680084e21261746bd2b6e8baa3a4  5 agree, 0 disagree, 0 idle  SUCCESS
+PASS  C1 took pledges until its deadline: STRANGER's late pledge is refused and the 0.5 GEN comes back  - 5 agree, 0 disagree, 0 idle  C1 took pledges until 1793476555
+PASS  C2 raised 0.5 of its 2 GEN goal: it failed, and all 0.5 GEN is refundable  - {"phase":"failed","raised":"500000000000000000","refundable":"500000000000000000"}
+      [19:58:39] BACKER_A refund(C2)  0xe6b533240c189a6d8068b3f0d6f81a2f3343642d76352d02106d00ccd187dec0  4 agree, 0 disagree, 1 idle  SUCCESS
+PASS  BACKER_A takes its whole 0.3 GEN back from C2  - 4 agree, 0 disagree, 1 idle  {"ok": true, "campaign": "C2", "backer": "0x23ff662b125a303e89508d4e39f26216cf52fbd2", "phase": "failed", "pledged": "30
+      [20:00:13] BACKER_B refund(C2)  0x94441b95f0fd5ca5e4b0c602f2f71139ae189d2cc9b52177cb243fcc7eadf206  5 agree, 0 disagree, 0 idle  SUCCESS
+PASS  BACKER_B takes its whole 0.2 GEN back from C2  - 5 agree, 0 disagree, 0 idle  {"ok": true, "campaign": "C2", "backer": "0xc2baa960b5b7242027cfee452b4b045c2335afc4", "phase": "failed", "pledged": "20
+      [20:00:55] BACKER_A refund(C2)  0x29cc8aa2aa15429d1cdfed116de5c118f9bfa53f30cbf0585213bd653f31efb0  3 agree, 0 disagree, 2 idle  ERROR
+PASS  a second refund from C2 is refused  - 3 agree, 0 disagree, 2 idle  [EXPECTED] this address already took its refund of 300000000000000000 atto from C2
+
+[20:00:55] ---- phase C: the claims on C1, every page read by the validators on the live web
+      [20:01:33] CREATOR claim(C1, 1, 6df4d8dbfc5ed9ed416d/README.md)  0xb6dbdcb0c67bad2a28dcfe08b314828f40e77dde276841c27ad0ff53d966e19d  3 agree, 0 disagree, 2 idle  ERROR
+PASS  CREATOR points at the repository's README, outside its update prefix: refused before any fetch, no fee  - 3 agree, 0 disagree, 2 idle  [EXPECTED] the page is not below C1's update prefix https://raw.githubusercontent.com/hossein6191/pledge/640f31fc9e53c73bfe956df4d8dbfc5ed9ed416d/updates/; only
+      [20:03:57] CREATOR claim(C1, 1, d416d/updates/m1-progress.html)  0x249d81aada4e257d00afea8eddcc0e6c47c7849bf74a3a8a2927a828aa01c301  3 agree, 1 disagree, 1 idle  SUCCESS
+PASS  every validator reads m1-progress.html (70 percent written): not_delivered, nothing released, the 0.01 GEN fee burned into the refund pool  - 3 agree, 1 disagree, 1 idle  {"claim":"K1","finding":"not_delivered","fp":"7a04abcc0653d12d"}
+      .. the stored fingerprint 7a04abcc0653d12d; this checkout's file collapsed gives 7a04abcc0653d12d
+      [20:05:18] CREATOR claim(C1, 1, ed9ed416d/updates/m1-done.html)  0x9e6994ae412e250b523ee6b15f752a373eeb8d4363ba32beaa1c23a397c1956c  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  every validator reads m1-done.html (all 120 species entries written): delivered, 0.4 GEN to CREATOR in that transaction, the fee kept  - 3 agree, 0 disagree, 2 idle  {"claim":"K2","finding":"delivered","fp":"4b5347a05e50f43c","released":"400000000000000000"}
+      .. the stored fingerprint 4b5347a05e50f43c; this checkout's file collapsed gives 4b5347a05e50f43c
+      [20:05:56] STRANGER claim(C1, 2, d9ed416d/updates/m2-wrong.html)  0x82b92084c0312018b018751c435436e0bcaedc9c144266b12140eee4c7c10ae2  3 agree, 0 disagree, 2 idle  ERROR
+PASS  STRANGER may not claim milestone 2 either  - 3 agree, 0 disagree, 2 idle  [EXPECTED] only the creator of C1 may claim its milestones
+      [20:07:04] CREATOR claim(C1, 2, d9ed416d/updates/m2-wrong.html)  0xcad3685deb75f9d1465b54a6e0843447c15157b1090914801cf9b2fd642915a9  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  every validator reads m2-wrong.html (an update about a tote bag) against the print run: not_delivered, the fee burned  - 3 agree, 0 disagree, 2 idle  {"claim":"K3","finding":"not_delivered","fp":"efdd6389b12ede78"}
+      .. the stored fingerprint efdd6389b12ede78; this checkout's file collapsed gives efdd6389b12ede78
+      [20:07:42] BACKER_A refund(C1)  0xaf0a3e499fe835ee2b72971b7c8d397e4f068f5716f8fb47275d1e06ffc96853  3 agree, 0 disagree, 2 idle  ERROR
+PASS  BACKER_A may not take money back while C1 runs  - 3 agree, 0 disagree, 2 idle  [EXPECTED] C1 is funded; refunds open once it fails its goal, is cancelled, misses a milestone or completes
+      [20:08:22] STRANGER miss(C1)  0xd3e7c4cb02bd59d9d7f52bf266908031d05daea67666510e60aa3fe6d97fe501  3 agree, 0 disagree, 2 idle  ERROR
+PASS  nobody may miss milestone 2 before its due + grace  - 3 agree, 0 disagree, 2 idle  [EXPECTED] milestone 2 of C1 may be claimed until 1793478655 (its due + grace); it is missed only after that, in 1391 seconds, or as soon as
+
+[20:08:22] ---- phase D: milestone 2 is missed; the backers take the undelivered 60 percent back
+      [20:32:06] STRANGER miss(C1)  0x755a24a5e2de1bf701ae5a8632808058fa4d8f29b0860805631584bcd4b59ea1  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  STRANGER calls miss: milestones 2 and 3 of C1 are missed, 60 percent undelivered, 0.62 GEN refundable  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C1", "status": "missed", "missed_from": 2, "ended_at": 1793478689, "undelivered_bps": 6000, "released": "400000000000000000", "fee_poo
+      [20:32:46] BACKER_A refund(C1)  0x9175898d66de859b306b1b45014ac430cd96ae25a2fe4fd7d612f4a64d9265da  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  BACKER_A takes 0.372 GEN back: 60 percent of its 0.6 GEN, and its 60 percent of the two burned fees  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C1", "backer": "0x23ff662b125a303e89508d4e39f26216cf52fbd2", "phase": "missed", "pledged": "600000000000000000", "
+      [20:33:28] BACKER_B refund(C1)  0x6f4f11c6bfaa44b5b1d826d28b7f8a7fe8f469f1c6978c87473482e77baa26c0  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  BACKER_B, the last backer, takes everything left: 0.248 GEN, and nothing is left behind  - 3 agree, 0 disagree, 2 idle  {"ok": true, "campaign": "C1", "backer": "0xc2baa960b5b7242027cfee452b4b045c2335afc4", "phase": "missed", "pledged": "400000000000000000", "
+      [20:34:07] BACKER_B refund(C1)  0xc4b3ea6868eeff6a792c80d967d5d4f91fb5dfbf3e7433ef84a2ed15753c6a34  4 agree, 0 disagree, 1 idle  ERROR
+PASS  a second refund from C1 is refused  - 4 agree, 0 disagree, 1 idle  [EXPECTED] this address already took its refund of 248000000000000000 atto from C1
+
+[20:34:07] ---- phase E: the code read back, the views, the credit, the balances
+PASS  the code deployed at 0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312 is byte for byte contracts/pledge.py  - 75945 bytes, sha256 d679c7501baf66375d6342b838d8fae2ff79aeb502914096a3fc8b4c53c5a5c2
+PASS  campaign(C1) reads missed from milestone 2: 0.4 GEN released, two fees burned, 0.62 GEN refunded, nothing held  - {"status":"missed","milestones":["delivered","missed","missed"],"record":{"claims":3,"delivered":1,"not_delivered":2,"unclear":0,"repeats":0}}
+PASS  claims_of(C1) lists the three claims with the page, the finding, the fingerprint and where the fee went  - [["K1",1,"not_delivered","backers"],["K2",1,"delivered","creator"],["K3",2,"not_delivered","backers"]]
+PASS  backers_of(C1) shows both backers refunded, with what each pledged and took back  - [["600000000000000000","372000000000000000"],["400000000000000000","248000000000000000"]]
+PASS  pledges_of(BACKER_A) finds both campaigns, with the address in any letter case  - {"total":2}
+PASS  stats(): two campaigns, one missed, three claims (one delivered), four refunds, three refused payments returned  - {"campaigns":2,"cancelled":0,"missed":1,"completed":0,"backings":4,"pledges":5,"refunds":4,"claims":3,"delivered":1,"not_delivered":2,"unclear":0,"repeats":0,"held":"0","pledged":"1500000000000000000","released":"400000000000000000","refunded":"1120000000000000000","fees_burned":"20000000000000000","credit":"30000000000000000","deposited":"50000000000000000","credit_out":"0","refused_payments":3,"returned":"1005000000000000000"}
+PASS  rules() publishes the questions word for word, the comparison, the combine table and the refund rule
+      [20:35:04] CREATOR withdraw()  0x7fc6126b80f297213f9f099fbeda7c370af3a58bce69a1ad1c7e827004fb590d  3 agree, 0 disagree, 2 idle  SUCCESS
+PASS  CREATOR takes its 0.03 GEN of credit back  - 3 agree, 0 disagree, 2 idle  {"ok": true, "address": "0x7afa00570a3696e51836a803b9926083ee8f1733", "withdrawn": "3000000000000000
+PASS  the contract's own balance is zero  - 0
+PASS  every account ends where the money says: CREATOR up 0.38 GEN, BACKER_A down 0.228, BACKER_B down 0.152, STRANGER even  - CREATOR 0.38  BACKER_A -0.228  BACKER_B -0.152  STRANGER 0
+
+39 passed, 0 failed
+Pledge: 0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312  https://explorer-studio.genlayer.com/address/0x4D3A6F9490966198dF41F9019BE31e9FA0Bdf312
+transactions: 30 in 30 steps; sent a second time: none
+deploy              0x7de6fadebffacc663c7796fb08d0f17587dc62160a06a4f0932eec0109a0510b 3 agree, 0 disagree, 2 idle SUCCESS
+openC1              0x1aff684cc56821c64653f2386e1ba919af40f2867bb079bb78fe090894e7b1e3 3 agree, 0 disagree, 2 idle SUCCESS
+openC2              0x87c9510c618d5ee99fd91d4143ef8d733464d8fe63bb865330dddc5cd54a09b1 3 agree, 0 disagree, 2 idle SUCCESS
+pledgeA1            0x341f84cb6ba305528e8093ba832fccf816830524a2f1c1649a3d2a529b7e7690 3 agree, 0 disagree, 2 idle SUCCESS
+pledgeA2            0xbd177f644e74a1ea63c98d98d5b21a86c9ab9b4ae000a10db2b8f7eb5e9e1242 3 agree, 0 disagree, 2 idle SUCCESS
+pledgeB1            0x613f9fc42d44d724354ea3be828e1ecc0228126e0919c34b9549aac8ad9c4756 3 agree, 0 disagree, 2 idle SUCCESS
+pledgeChartA        0x7a1441d00afce1f2870632df7f368ae10f4edb47142a9d7a0bfcc78029905a19 3 agree, 0 disagree, 2 idle SUCCESS
+pledgeChartB        0x460797beae5e783e4795e8b87641e07f1d172289fc28b2df0a1f18fd1a37355b 3 agree, 0 disagree, 2 idle SUCCESS
+pledgeTiny          0xdffdb0651040da66b82e4cd1482f7b2e5ae5c3e87e5cdd164dc6a5c8dbffef6b 4 agree, 0 disagree, 1 idle SUCCESS
+pledgeOwn           0xc880758c90c97a93dcc2721e22d53faa9e8a8fdbead2b02d7858e71858b66584 3 agree, 0 disagree, 2 idle SUCCESS
+cancelStranger      0x51bbf1e07eb897993c858964fc7b7e7c59ce33edd23bfda282b517789101251f 4 agree, 0 disagree, 1 idle ERROR
+claimEarly          0x52816e80073fdb5ccc20ed3d7af4fd377af31fd893839068cb191535e6f5d970 3 agree, 0 disagree, 2 idle ERROR
+claimStranger       0x289d4c06872acfbcd4a0fc8167bfbc9509214c4f171d5e53751c2a18027859aa 3 agree, 0 disagree, 2 idle ERROR
+depositCreator      0xcf2076de359ec6387c174b2c86562ba6c28e41afcb3a1d634a8e46f5c154e088 3 agree, 0 disagree, 2 idle SUCCESS
+pledgeLate          0x39a8aa44fe54515a4a53cffa130458ae798d680084e21261746bd2b6e8baa3a4 5 agree, 0 disagree, 0 idle SUCCESS
+refundChartA        0xe6b533240c189a6d8068b3f0d6f81a2f3343642d76352d02106d00ccd187dec0 4 agree, 0 disagree, 1 idle SUCCESS
+refundChartB        0x94441b95f0fd5ca5e4b0c602f2f71139ae189d2cc9b52177cb243fcc7eadf206 5 agree, 0 disagree, 0 idle SUCCESS
+refundChartTwice    0x29cc8aa2aa15429d1cdfed116de5c118f9bfa53f30cbf0585213bd653f31efb0 3 agree, 0 disagree, 2 idle ERROR
+claimOutside        0xb6dbdcb0c67bad2a28dcfe08b314828f40e77dde276841c27ad0ff53d966e19d 3 agree, 0 disagree, 2 idle ERROR
+claimProgress       0x249d81aada4e257d00afea8eddcc0e6c47c7849bf74a3a8a2927a828aa01c301 3 agree, 1 disagree, 1 idle SUCCESS
+claimDone           0x9e6994ae412e250b523ee6b15f752a373eeb8d4363ba32beaa1c23a397c1956c 3 agree, 0 disagree, 2 idle SUCCESS
+claimStranger2      0x82b92084c0312018b018751c435436e0bcaedc9c144266b12140eee4c7c10ae2 3 agree, 0 disagree, 2 idle ERROR
+claimWrong          0xcad3685deb75f9d1465b54a6e0843447c15157b1090914801cf9b2fd642915a9 3 agree, 0 disagree, 2 idle SUCCESS
+refundRunning       0xaf0a3e499fe835ee2b72971b7c8d397e4f068f5716f8fb47275d1e06ffc96853 3 agree, 0 disagree, 2 idle ERROR
+missEarly           0xd3e7c4cb02bd59d9d7f52bf266908031d05daea67666510e60aa3fe6d97fe501 3 agree, 0 disagree, 2 idle ERROR
+miss                0x755a24a5e2de1bf701ae5a8632808058fa4d8f29b0860805631584bcd4b59ea1 3 agree, 0 disagree, 2 idle SUCCESS
+refundA             0x9175898d66de859b306b1b45014ac430cd96ae25a2fe4fd7d612f4a64d9265da 3 agree, 0 disagree, 2 idle SUCCESS
+refundB             0x6f4f11c6bfaa44b5b1d826d28b7f8a7fe8f469f1c6978c87473482e77baa26c0 3 agree, 0 disagree, 2 idle SUCCESS
+refundTwice         0xc4b3ea6868eeff6a792c80d967d5d4f91fb5dfbf3e7433ef84a2ed15753c6a34 4 agree, 0 disagree, 1 idle ERROR
+withdrawCreator     0x7fc6126b80f297213f9f099fbeda7c370af3a58bce69a1ad1c7e827004fb590d 3 agree, 0 disagree, 2 idle SUCCESS
+
+exit 0

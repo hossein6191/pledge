@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+/* Pledge looks like a backers' passbook: pale banknote paper, a band of fine engraved guilloche lines
+   across the header, banknote green for everything that is held or delivered and a deep maroon for what
+   was missed or refunded. Every pledge, release and refund is a ruled passbook line; the milestones
+   are a strip of tranches cut like banknote segments; buttons are plain rectangles framed in a thin
+   guilloche rope and pressed in like an engraving. Spectral for headings, Karla for reading, Overpass
+   Mono for every figure. Motion: a tranche filling, a line being posted and a stage being reached; all
+   of it is skipped for anyone who asks for reduced motion. */
+
+@theme {
+  --color-paper: #f1efe6;
+  --color-paper-2: #e8e5d7;
+  --color-card: #faf9f3;
+  --color-rule: #d3dcd5;
+  --color-rule-strong: #a3b6ab;
+  --color-ink: #1f2a25;
+  --color-ink-2: #46524c;
+  --color-ink-3: #5f6b65;
+  --color-green: #2e6f57;
+  --color-green-deep: #1f4e3d;
+  --color-green-mid: #6a9e88;
+  --color-green-wash: #dce8e0;
+  --color-green-pale: #edf2ec;
+  --color-maroon: #7a1f2b;
+  --color-maroon-deep: #5a1620;
+  --color-maroon-wash: #f1dfdf;
+  --color-sepia: #75582a;
+  --color-sepia-wash: #f0e7d3;
+  --color-focus: #1d5fc4;
+
+  --font-sans: var(--font-karla), "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-serif: var(--font-spectral), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-ink);
+    letter-spacing: -0.005em;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-green-wash);
+  }
+}
+
+@layer components {
+  /* Figures: every amount, id, time and fingerprint. */
+  .fig {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-green-mid);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    color: var(--color-green-deep);
+    text-decoration-color: var(--color-green);
+  }
+
+  /* A page of the passbook: a card with a ruled top edge. */
+  .leaf {
+    background: var(--color-card);
+    border: 1px solid var(--color-rule-strong);
+    border-top: 3px double var(--color-green);
+    border-radius: 2px;
+  }
+  .leaf-plain {
+    background: var(--color-card);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 2px;
+  }
+
+  /* Buttons: a rectangle framed in a thin guilloche rope, pressed in like an engraving. */
+  .btn {
+    --fill: var(--color-green);
+    --ink: var(--color-card);
+    --edge: var(--color-green-deep);
+    --rope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='4' fill='%23F1EFE6'/%3E%3Cpath d='M0 2Q2 0 4 2T8 2M0 2Q2 4 4 2T8 2' fill='none' stroke='%232E6F57' stroke-width='.8'/%3E%3C/svg%3E");
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.05rem;
+    border: 4px solid transparent;
+    border-radius: 0;
+    background:
+      linear-gradient(var(--fill), var(--fill)) padding-box,
+      var(--rope) border-box;
+    box-shadow:
+      0 0 0 1px var(--edge),
+      inset 0 0 0 1px var(--edge);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      transform 0.08s ease,
+      box-shadow 0.08s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover:not(:disabled) {
+    --fill: var(--color-green-deep);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow:
+      0 0 0 1px var(--edge),
+      inset 0 0 0 1px var(--edge),
+      inset 0 3px 5px rgba(0, 0, 0, 0.32);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .btn-plain {
+    --fill: var(--color-card);
+    --ink: var(--color-green-deep);
+    --edge: var(--color-green);
+  }
+  .btn-plain:hover:not(:disabled) {
+    --fill: var(--color-green-pale);
+  }
+  .btn-plain:active:not(:disabled) {
+    text-shadow: 0 1px 0 #fff;
+  }
+  .btn-maroon {
+    --fill: var(--color-maroon);
+    --edge: var(--color-maroon-deep);
+    --rope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='4' fill='%23F1EFE6'/%3E%3Cpath d='M0 2Q2 0 4 2T8 2M0 2Q2 4 4 2T8 2' fill='none' stroke='%237A1F2B' stroke-width='.8'/%3E%3C/svg%3E");
+  }
+  .btn-maroon:hover:not(:disabled) {
+    --fill: var(--color-maroon-deep);
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 0.7rem;
+    font-size: 13.5px;
+    border-width: 3px;
+  }
+  .btn-block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* A suggestion under a field: a small ruled slip with a figure on it. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+    max-width: 100%;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--color-rule-strong);
+    border-left: 3px solid var(--color-green-mid);
+    background: var(--color-card);
+    color: var(--color-ink-2);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--color-green);
+    color: var(--color-green-deep);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-green-wash);
+    border-color: var(--color-green);
+    color: var(--color-green-deep);
+  }
+
+  /* Fields are written on ruled lines. */
+  .field {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-bottom: 1.5px solid var(--color-rule-strong);
+    background: transparent;
+    padding: 0.4rem 0.1rem;
+    color: var(--color-ink);
+    font: inherit;
+    border-radius: 0;
+  }
+  .field:focus {
+    outline: none;
+    border-bottom: 2px solid var(--color-green);
+    background: var(--color-green-pale);
+  }
+  textarea.field {
+    line-height: 28px;
+    padding-top: 0;
+    background-image: repeating-linear-gradient(transparent 0 27px, var(--color-rule) 27px 28px);
+    resize: vertical;
+  }
+  .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+
+  /* The passbook: dated, ruled lines with amounts in and out and the balance after each. */
+  .book {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .book th {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+    text-align: left;
+    padding: 0.45rem 0.5rem;
+    border-bottom: 3px double var(--color-green);
+  }
+  .book td {
+    padding: 0.5rem 0.5rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .book th + th,
+  .book td + td {
+    border-left: 1px solid var(--color-rule);
+  }
+  .book .num {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .book tr.posted td {
+    animation: post 0.9s ease-out;
+  }
+  .book tfoot td {
+    border-top: 3px double var(--color-green);
+    border-bottom: 0;
+    font-weight: 700;
+  }
+
+  /* The tranche strip: the raise cut like banknote segments, one per milestone. */
+  .tranches {
+    display: flex;
+    gap: 3px;
+    width: 100%;
+  }
+  .tranche {
+    position: relative;
+    min-width: 2.25rem;
+    height: 64px;
+    border: 1px solid var(--color-rule-strong);
+    background-color: var(--color-card);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 8Q6 0 12 8T24 8T36 8T48 8M0 8Q6 16 12 8T24 8T36 8T48 8' fill='none' stroke='%232E6F57' stroke-opacity='.16' stroke-width='.8'/%3E%3C/svg%3E");
+    color: var(--color-ink-2);
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease,
+      border-color 0.5s ease;
+    overflow: hidden;
+  }
+  .tranche-open {
+    border-style: dashed;
+  }
+  .tranche-next {
+    border: 2px solid var(--color-green);
+    color: var(--color-green-deep);
+  }
+  .tranche-delivered {
+    background-color: var(--color-green);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 8Q6 0 12 8T24 8T36 8T48 8M0 8Q6 16 12 8T24 8T36 8T48 8' fill='none' stroke='%23FAF9F3' stroke-opacity='.3' stroke-width='.8'/%3E%3C/svg%3E");
+    border-color: var(--color-green-deep);
+    color: var(--color-card);
+  }
+  .tranche-missed {
+    background-color: var(--color-maroon);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 8Q6 0 12 8T24 8T36 8T48 8M0 8Q6 16 12 8T24 8T36 8T48 8' fill='none' stroke='%23FAF9F3' stroke-opacity='.25' stroke-width='.8'/%3E%3C/svg%3E");
+    border-color: var(--color-maroon-deep);
+    color: var(--color-card);
+  }
+  .tranche-reading {
+    border: 2px solid var(--color-sepia);
+    background-color: var(--color-sepia-wash);
+    color: var(--color-sepia);
+  }
+  .tranche-reading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: sweep 1.8s linear infinite;
+  }
+
+  /* The stages a transaction passes through, as a ruled row. */
+  .stage {
+    height: 6px;
+    background: var(--color-paper-2);
+  }
+  .stage-on {
+    background: var(--color-green);
+  }
+  .stage-now {
+    background: var(--color-green-mid);
+    animation: breathe 1.4s ease-in-out infinite;
+  }
+  .stage-split {
+    background: var(--color-sepia);
+  }
+}
+
+@keyframes post {
+  from {
+    background-color: var(--color-green-wash);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
