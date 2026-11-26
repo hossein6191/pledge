@@ -19,6 +19,7 @@ import { createClient } from "genlayer-js";
 import { studionet } from "genlayer-js/chains";
 import { getAddress, type Address } from "viem";
 import { notify } from "./browser-store";
+import { quoteFees } from "./fees";
 import { contractAddress } from "./config";
 import { RATE_LIMITED, createReadCache, decodeTx, isMissingMethodError, noteFailure, rpc, sleep, waitForCooldown, withRetry, type RawTx } from "./rpc";
 import { FINDINGS, PAGE, PHASES, idNumber, sentence, type FeeTo, type Finding, type Phase, type Status } from "./rules";
@@ -252,6 +253,8 @@ export async function write(call: Call): Promise<string> {
     functionName: call.fn,
     args: call.args,
     value: call.value ?? 0n,
+    // Studio v0.123: the fee quote goes with the call (lib/fees.ts); the wallet shows it on top of any value.
+    fees: await quoteFees(client),
   });
   if (typeof hash !== "string" || !hash.startsWith("0x")) throw new Error("The wallet returned no transaction hash.");
   return hash;

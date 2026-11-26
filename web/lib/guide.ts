@@ -12,6 +12,7 @@
 // contracts/pledge.py does not do.
 
 import { clockTime, gen, pct, span } from "./format.ts";
+import { FEE_NOTE } from "./fees.ts";
 import { BPS, type Finding, type Phase } from "./rules.ts";
 import type { WriteFn } from "./types.ts";
 
@@ -411,7 +412,8 @@ export function signGuide(s: SignInput): Guide {
     need: "Confirm it in your wallet, or reject it and nothing is sent.",
     leave: "Stay on this page until you have answered the wallet; this page then follows the transaction for you.",
     canLeave: false,
-    money: moneyBefore(s),
+    // Studio v0.123 charges a fee on every write; the visitor reads it here, where the wallet asks.
+    money: `${moneyBefore(s).replace("This call sends no GEN.", "This call sends no GEN of its own.")} ${FEE_NOTE}`,
   });
 }
 

@@ -105,4 +105,8 @@ test("the wallet prompt, every transaction on its way, and the demo creator", ()
   complete(demoGuide({ state: "asking", what: "claim m1-done", heldAtto: String(GEN) }), "demo asking");
   complete(demoGuide({ state: "failed", what: "", heldAtto: String(GEN), reason: "C4 is still taking pledges." }), "demo failed");
   assert.equal(signGuide({ fn: "pledge", label: "x" }).canLeave, false, "nobody is told to leave while the wallet asks");
+  for (const fn of ["pledge", "open_campaign"]) {
+    const g = signGuide({ fn, label: "x", valueAtto: fn === "pledge" ? String(GEN) : "0" });
+    assert.match(g.money, /small network fee, a deposit of about 0\.1 GEN/, `the wallet prompt for ${fn} names the network fee`);
+  }
 });

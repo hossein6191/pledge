@@ -12,8 +12,10 @@
 // read from the environment only and never printed. Every update page the demo creator will claim is
 // fetched from raw.githubusercontent.com at COMMIT and compared with updates/ in this checkout, so a
 // wrong commit is caught before anyone relies on it (UPDATES_COMMIT in lib/config.ts takes the same
-// commit). If one of this key's demo campaigns is still taking pledges, none is opened. Each
-// transaction is followed to a final status. Needs Node 22.18 or later (it reads lib/*.ts directly).
+// commit). If one of this key's demo campaigns is still taking pledges, none is opened. Studio v0.123
+// charges fees: each write carries the fees quoted by estimateTransactionFees() (lib/fees.ts) and is
+// followed until it is FINALIZED with its execution result, which must be FINISHED_WITH_RETURN. Needs
+// Node 22.18 or later (it reads lib/*.ts directly).
 
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -23,6 +25,7 @@ import { getAddress } from "viem";
 
 import { REPO_URL } from "../lib/config.ts";
 import { cleanKey, keyProblem } from "../lib/demo-key.ts";
+import { EXECUTION_DONE, quoteFees } from "../lib/fees.ts";
 import { DEMO_DEPOSIT, DEMO_GOAL, DEMO_TIMES, DEMO_TITLE, UPDATES, demoSteps, isDemoCampaign, repoOf, updatesPrefix } from "../lib/demo-creator.ts";
 import { CLAIM_FEE, milestonesJson, milestonesProblem, prefixProblem } from "../lib/rules.ts";
 
@@ -108,7 +111,8 @@ async function follow(hash) {
     await sleep(4000);
     const tx = await rpc("eth_getTransactionByHash", [hash]);
     const status = String(tx?.status ?? "");
-    if (status === "FINALIZED" || status === "CANCELED" || status === "UNDETERMINED") {
+    const execution = String(tx?.txExecutionResultName ?? "");
+    if ((status === "FINALIZED" && EXECUTION_DONE.has(execution)) || status === "CANCELED" || status === "UNDETERMINED") {
       const lr = tx.consensus_data?.leader_receipt;
       const one = Array.isArray(lr) ? lr[0] : lr;
       let text = "";
@@ -125,10 +129,18 @@ async function follow(hash) {
         json = null;
       }
       const votes = Object.values(tx.consensus_data?.votes ?? {});
-      return { status, json, agree: votes.filter((v) => v === "agree").length, of: votes.length, exec: one?.execution_result ?? "", text };
+      // What the write really cost: the fee deposit paid, less what came back once it was final.
+      const fa = tx.data?.fee_accounting ?? tx.fee_accounting ?? {};
+      let fee = "";
+      try {
+        fee = fa.paid_fee_value != null ? String(BigInt(fa.paid_fee_value) - BigInt(fa.total_refunded ?? 0)) : "";
+      } catch {
+        fee = "";
+      }
+      return { status, json, agree: votes.filter((v) => v === "agree").length, of: votes.length, exec: execution || one?.execution_result || "", fee, text };
     }
   }
-  return { status: "TIMEOUT", json: null, agree: 0, of: 0, exec: "", text: "" };
+  return { status: "TIMEOUT", json: null, agree: 0, of: 0, exec: "", fee: "", text: "" };
 }
 
 async function read(client, functionName, fnArgs) {
@@ -146,10 +158,11 @@ async function read(client, functionName, fnArgs) {
 async function send(client, label, functionName, fnArgs, value = 0n) {
   for (let tries = 1; ; tries++) {
     try {
-      const hash = await client.writeContract({ address: REGISTER, functionName, args: fnArgs, value });
+      const fees = await quoteFees(client);
+      const hash = await client.writeContract({ address: REGISTER, functionName, args: fnArgs, value, fees });
       const done = { ...(await follow(hash)), hash };
-      const ok = done.status === "FINALIZED" && done.json?.ok === true;
-      console.log(`${ok ? "OK  " : "FAIL"}  ${label}: ${ok ? JSON.stringify(done.json).slice(0, 140) : done.status + " " + done.exec + " " + done.text.slice(0, 160)}  ${done.agree}/${done.of} agree  ${EXPLORER}/tx/${hash}`);
+      const ok = done.status === "FINALIZED" && done.exec === "FINISHED_WITH_RETURN" && done.json?.ok === true;
+      console.log(`${ok ? "OK  " : "FAIL"}  ${label}: ${ok ? JSON.stringify(done.json).slice(0, 140) : done.status + " " + done.exec + " " + done.text.slice(0, 160)}  ${done.agree}/${done.of} agree  fee ${done.fee || "?"} atto  ${EXPLORER}/tx/${hash}`);
       return ok ? done.json : null;
     } catch (e) {
       if (tries >= 3) fail(`${label} not sent (${String(e?.shortMessage || e?.message || e).slice(0, 80)})`);

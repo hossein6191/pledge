@@ -15,7 +15,8 @@ import { DEMO_DEPOSIT, DEMO_GOAL, DEMO_TIMES, DEMO_TITLE, demoClaimProblem, demo
 import { cleanKey, keyProblem } from "./demo-key";
 import { DEMO_LIMITS, createLimiter } from "./demo-limit";
 import { CLAIM_FEE, PAGE, milestonesJson, milestonesProblem, prefixProblem } from "./rules";
-import { FINAL_STATUSES, rpc, sleep, statusName, type RawTx } from "./rpc";
+import { quoteFees } from "./fees";
+import { decodeTx, executionName, isDone, rpc, sleep, statusName, type RawTx } from "./rpc";
 import type { Campaign, DemoStatus, WriteFn } from "./types";
 
 type Account = ReturnType<typeof createAccount>;
@@ -121,7 +122,7 @@ async function stillMoving(key: string): Promise<boolean> {
   }
   try {
     const tx = await rpc<RawTx | null>("eth_getTransactionByHash", [last.hash]);
-    if (tx && FINAL_STATUSES.has(statusName(tx.status))) {
+    if (tx && isDone(decodeTx(tx))) {
       inflight.delete(key);
       return false;
     }
@@ -139,6 +140,8 @@ async function landed(hash: string, ms: number): Promise<boolean> {
     try {
       const tx = await rpc<RawTx | null>("eth_getTransactionByHash", [hash]);
       const s = statusName(tx?.status);
+      // Studio v0.123 records the execution result: a deposit that finished with an error did not land.
+      if (tx && executionName(tx) === "FINISHED_WITH_ERROR") return false;
       if (s === "ACCEPTED" || s === "FINALIZED") return true;
       if (s === "CANCELED" || s === "UNDETERMINED") return false;
     } catch {
@@ -160,7 +163,9 @@ async function sign(functionName: WriteFn, args: (string | number)[], value = 0n
   const a = demoAccount()!;
   const hash = await serial(async () => {
     const client = createClient({ chain: studio, account: a });
-    return client.writeContract({ address: contractAddress() as Address, functionName, args, value });
+    // Studio v0.123: every write carries the fees quoted for it (lib/fees.ts), paid from the creator's balance.
+    const fees = await quoteFees(client);
+    return client.writeContract({ address: contractAddress() as Address, functionName, args, value, fees });
   });
   if (typeof hash !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(hash)) throw new Error("no hash");
   return hash;
